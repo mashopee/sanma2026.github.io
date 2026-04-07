@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chốt Đơn Ngay – Mua Shopee Giá Siêu Hời</title>
+  <meta name="description" content="Dán link Shopee, nhận ngay link kèm mã giảm giá 22%. Chốt đơn nhanh, tiết kiệm thật!">
+  <meta property="og:title" content="Chốt Đơn Ngay – Mua Shopee Giá Siêu Hời">
+  <meta property="og:description" content="Tạo link Shopee kèm mã giảm giá 22% trong vài giây. Miễn phí, dễ dùng!">
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #e8312b;
+      --red-dark: #c0251f;
+      --red-light: #fff0ef;
+      --yellow: #ffcc00;
+      --yellow-dark: #e6b800;
+      --green: #1ab26b;
+      --text: #1a1a2e;
+      --muted: #777;
+      --border: #ececec;
+      --white: #ffffff;
+      --radius: 18px;
+      --shadow: 0 8px 32px rgba(232,49,43,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #fff8f7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 60px 0;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      width: 100%;
+      background: linear-gradient(135deg, #e8312b 0%, #ff6b35 60%, #ffcc00 100%);
+      padding: 36px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 40px;
+      background: #fff8f7;
+      border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    .hero-badge .dot {
+      width: 7px; height: 7px;
+      background: #ffcc00;
+      border-radius: 50%;
+      animation: blink 1.2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 34px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #ffcc00;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.88);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .tag-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    /* ── MAIN CARD ── */
+    .card {
+      width: 100%;
+      max-width: 480px;
+      margin-top: -16px;
+      padding: 0 16px;
+    }
+
+    .tool-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 24px 24px;
+      margin-bottom: 16px;
+    }
+
+    .tool-label {
+      font-family: 'Baloo 2', cursive;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tool-label .icon-red { color: var(--red); font-size: 18px; }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+      background: #fafafa;
+    }
+    .input-wrap:focus-within {
+      border-color: var(--red);
+      background: #fff;
+    }
+    .input-wrap input {
+      flex: 1;
+      padding: 14px 16px;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      outline: none;
+    }
+    .input-wrap input::placeholder { color: #bbb; }
+    .input-wrap button.clear {
+      padding: 0 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #bbb;
+      font-size: 18px;
+      transition: color 0.15s;
+    }
+    .input-wrap button.clear:hover { color: var(--red); }
+
+    .btn-main {
+      width: 100%;
+      margin-top: 16px;
+      padding: 16px;
+      background: linear-gradient(90deg, var(--red) 0%, #ff5722 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 20px rgba(232,49,43,0.35);
+      transition: transform 0.12s, box-shadow 0.12s;
+      letter-spacing: 0.3px;
+    }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,49,43,0.4); }
+    .btn-main:active { transform: scale(0.97); }
+    .btn-main .spin { display: none; animation: rotate 0.8s linear infinite; }
+    .btn-main.loading .spin { display: inline-block; }
+    .btn-main.loading .btn-icon { display: none; }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    /* ── RESULT ── */
+    #result-box {
+      display: none;
+      margin-top: 18px;
+      background: #f0fff8;
+      border: 2px solid #1ab26b;
+      border-radius: 14px;
+      padding: 16px;
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+    .result-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #finalLinkDisplay {
+      font-size: 11.5px;
+      color: #555;
+      word-break: break-all;
+      line-height: 1.6;
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #d4f0e4;
+    }
+    .btn-copy {
+      width: 100%;
+      padding: 11px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+    .btn-copy:hover { background: #159958; }
+    #copyMsg {
+      text-align: center;
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 700;
+      margin-top: 7px;
+      display: none;
+    }
+
+    /* ── ALERT BOX ── */
+    .alert-time {
+      background: #fffbea;
+      border: 2px solid var(--yellow);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .alert-time .bell {
+      font-size: 22px;
+      flex-shrink: 0;
+      animation: shake 2s infinite;
+    }
+    @keyframes shake {
+      0%,90%,100%{transform:rotate(0)} 10%,30%{transform:rotate(-10deg)} 20%,40%{transform:rotate(10deg)}
+    }
+    .alert-time .content strong {
+      font-size: 14px;
+      color: #7a5a00;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+    }
+    .alert-time .content p {
+      font-size: 13px;
+      color: #8a6a10;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    /* ── STEPS ── */
+    .steps-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .steps-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step-num {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--red), #ff6b35);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Baloo 2', cursive;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(232,49,43,0.3);
+    }
+    .step-body strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .step-body span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── VOUCHER IMAGE ── */
+    .voucher-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .voucher-box .v-header {
+      background: linear-gradient(90deg, var(--red), #ff5722);
+      color: #fff;
+      font-family: 'Baloo 2', cursive;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .voucher-box img {
+      width: 100%;
+      display: block;
+    }
+    .voucher-link {
+      display: block;
+      background: #fff8f7;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .voucher-link a {
+      color: var(--red);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .voucher-link a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #bbb;
+      margin-top: 10px;
+      padding: 0 16px;
+    }
+
+    /* ── EMOJI DECORATIONS ── */
+    .hero-decor {
+      font-size: 40px;
+      margin-bottom: 10px;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-decor">🛍️</span>
+    <div class="hero-badge">
+      <span class="dot"></span> ĐANG HOẠT ĐỘNG
+    </div>
+    <h1>Mua Shopee<br><em>Giá Siêu Hời!</em></h1>
+    <p>Tạo link kèm mã giảm giá 22% — miễn phí, nhanh gọn</p>
+    <div class="tag-row">
+      <span class="tag">🔥 Giảm 22%</span>
+      <span class="tag">⚡ Siêu Nhanh</span>
+      <span class="tag">🎁 Miễn Phí</span>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <!-- ALERT -->
+    <div class="alert-time">
+      <span class="bell">🔔</span>
+      <div class="content">
+        <strong>Giờ vàng săn mã 22%!</strong>
+        <p>Mã giảm giá back lúc <strong>00h · 9h · 12h · 15h · 18h · 21h</strong> mỗi ngày. Canh đúng giờ chốt đơn nhanh nhé!</p>
+      </div>
+    </div>
+
+    <!-- TOOL BOX -->
+    <div class="tool-box">
+      <div class="tool-label">
+        <span class="icon-red">🔗</span> Dán link sản phẩm Shopee vào đây
+      </div>
+      <div class="input-wrap">
+        <input type="url" id="shopeeUrl" placeholder="https://shopee.vn/... hoặc https://vn.shp.ee/..." autocomplete="off">
+        <button class="clear" onclick="clearInput()" title="Xóa">✕</button>
+      </div>
+      <button class="btn-main" id="genBtn" onclick="generateAffiliateLink()">
+        <span class="btn-icon">🪄</span>
+        <span class="spin">⏳</span>
+        Tạo Link Giảm Giá Ngay!
+      </button>
+
+      <div id="result-box">
+        <div class="result-label">✅ Link đã gắn mã giảm giá thành công!</div>
+        <div id="finalLinkDisplay"></div>
+        <button class="btn-copy" onclick="copyToClipboard()">📋 Sao Chép Link</button>
+        <div id="copyMsg">✔ Đã sao chép! Giờ dán lên Facebook và bấm vào thôi 🎉</div>
+      </div>
+    </div>
+
+    <!-- STEPS -->
+    <div class="steps-box">
+      <div class="steps-title">📋 Cách làm siêu đơn giản</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Copy link sản phẩm</strong>
+          <span>Vào app Shopee, bấm Chia sẻ sản phẩm → Copy link</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Dán vào đây & bấm Tạo Link</strong>
+          <span>Chờ vài giây để hệ thống gắn mã giảm giá tự động</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Sao chép & dán lên Facebook</strong>
+          <span>Dán link vào bình luận bất kỳ bài viết nào trong trang cá nhân của bạn</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Bấm link trên Facebook → Mua ngay!</strong>
+          <span>Shopee tự kích hoạt mã giảm 22% — bấm Mua Ngay để chốt đơn hời!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOUCHER IMAGE -->
+    <div class="voucher-box">
+      <div class="v-header">🎟️ Chi Tiết Mã Giảm Giá</div>
+      <img src="voucher-fb.jpg" alt="Mã giảm giá Shopee 22%">
+      <div class="voucher-link">
+        Xem thêm tại nhóm Facebook: 
+        <a href="https://www.facebook.com/groups/1731832854456702/posts/1740592203580767/" target="_blank" rel="noopener">👉 Nhấn vào đây để xem chi tiết</a>
+      </div>
+    </div>
+
+    <footer>
+      Công cụ hỗ trợ mua sắm – Miễn phí &amp; không lưu dữ liệu của bạn 💛
+    </footer>
+  </div>
+
+  <script>
+    const AFFILIATE_ID = "17389970177";
+    const GAS_API = "https://script.google.com/macros/s/AKfycbxUYmj2g9Zt8cjfNKoL9sIVebR1eDgFuD-4lShzWBMkPoEYtSCjftKorKCx7wKQU-XYGg/exec";
+
+    function clearInput() {
+      document.getElementById('shopeeUrl').value = '';
+      document.getElementById('result-box').style.display = 'none';
+    }
+
+    async function generateAffiliateLink() {
+      const rawUrl = document.getElementById('shopeeUrl').value.trim();
+      const resultBox = document.getElementById('result-box');
+      const linkDisplay = document.getElementById('finalLinkDisplay');
+      const btn = document.getElementById('genBtn');
+
+      if (!rawUrl.includes("shopee.vn") && !rawUrl.includes("shp.ee")) {
+        shakeInput();
+        alert("⚠️ Link chưa đúng! Vui lòng dán link Shopee hợp lệ (shopee.vn hoặc vn.shp.ee)");
+        return;
+      }
+
+      // Loading state
+      btn.classList.add('loading');
+      btn.disabled = true;
+      linkDisplay.innerText = "⏳ Đang xử lý, chờ xíu nha bạn ơi...";
+      resultBox.style.display = "block";
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      try {
+        const response = await fetch(`${GAS_API}?url=${encodeURIComponent(rawUrl)}`);
+        const data = await response.json();
+
+        if (data.success) {
+          let longUrl = data.expanded;
+
+          // Làm sạch link gốc
+          let cleanUrl = longUrl.split('?')[0];
+          const productRegex = /\/product\/(\d+)\/(\d+)/;
+          const match = cleanUrl.match(productRegex);
+          if (match) {
+            cleanUrl = `https://shopee.vn/product/${match[1]}/${match[2]}`;
+          }
+
+          const processedLink = `https://s.shopee.vn/an_redir?origin_link=${encodeURIComponent(cleanUrl)}&affiliate_id=${AFFILIATE_ID}&sub_id=chodon-san-sale`;
+          linkDisplay.innerText = processedLink;
+        } else {
+          linkDisplay.innerText = "❌ Không thể xử lý link này. Thử lại hoặc thử link khác nhé!";
+        }
+      } catch (error) {
+        linkDisplay.innerText = "❌ Lỗi kết nối. Hãy thử tải lại trang và thử lại!";
+      } finally {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+      }
+    }
+
+    function copyToClipboard() {
+      const text = document.getElementById('finalLinkDisplay').innerText;
+      if (!text || text.startsWith('⏳') || text.startsWith('❌')) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const msg = document.getElementById('copyMsg');
+        msg.style.display = "block";
+        setTimeout(() => msg.style.display = "none", 3000);
+      });
+    }
+
+    function shakeInput() {
+      const wrap = document.querySelector('.input-wrap');
+      wrap.style.animation = 'none';
+      wrap.style.borderColor = '#e8312b';
+      wrap.style.transform = 'translateX(-5px)';
+      setTimeout(() => { wrap.style.transform = 'translateX(5px)'; }, 80);
+      setTimeout(() => { wrap.style.transform = 'translateX(-3px)'; }, 160);
+      setTimeout(() => { wrap.style.transform = 'translateX(3px)'; }, 240);
+      setTimeout(() => { wrap.style.transform = 'translateX(0)'; wrap.style.borderColor = ''; }, 320);
+    }
+
+    // Enter key support
+    document.getElementById('shopeeUrl').addEventListener('keydown', e => {
+      if (e.key === 'Enter') generateAffiliateLink();
+    });
+  </script>
+</body>
+</html>
